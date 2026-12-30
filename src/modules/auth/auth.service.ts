@@ -135,7 +135,7 @@ export class AuthService implements OnModuleInit, OnModuleDestroy {
 
     if (masterKey) {
       const masterKeyHash = this.hashKey(masterKey);
-      const existing = await this.apiKeyRepository.findOne({ where: { keyHash: masterKeyHash } });
+      const existing = count === 0 ? null : await this.apiKeyRepository.findOne({ where: { keyHash: masterKeyHash } });
       if (!existing) {
         await this.seedApiKey(masterKey, 'Default Admin Key', ApiKeyRole.ADMIN, MASTER_KEY_PREFIX);
         isNewKey = true;

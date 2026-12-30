@@ -259,6 +259,7 @@ describe('the startup banner of a later boot', () => {
       id: 'row-1',
       keyHash: hashApiKey(fileKey ?? '', process.env.API_KEY_PEPPER),
       keyPrefix,
+      role: ApiKeyRole.ADMIN,
       isActive: true,
       expiresAt: null,
     } as ApiKey;
